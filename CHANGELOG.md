@@ -2,6 +2,10 @@
 
 All notable changes to this project are documented in this file.
 
+## [3.3.5.0] - September 15, 2026
+
+- Fixed the user agent version reported to Microsoft Graph and SharePoint by always using the KeePass OneDriveSync plugin assembly version
+
 ## [3.3.4.0] - September 11, 2026
 
 - Added a per-database option to disable automatic synchronization when opening a KeePass database, while keeping startup sync enabled by default

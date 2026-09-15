@@ -4,7 +4,6 @@ using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
-using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -190,7 +189,7 @@ namespace KoenZomersKeePassOneDriveSync
             };
 
             httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authenticationResult.AccessToken);
-            var assemblyVersion = Assembly.GetCallingAssembly().GetName().Version;
+            var assemblyVersion = typeof(KoenZomersKeePassOneDriveSyncExt).Assembly.GetName().Version;
             httpClient.DefaultRequestHeaders.Add("User-Agent", string.Format("KoenZomers KeePass OneDriveSync v{0}.{1}.{2}.{3}", assemblyVersion.Major, assemblyVersion.Minor, assemblyVersion.Build, assemblyVersion.Revision));
 
             return httpClient;
